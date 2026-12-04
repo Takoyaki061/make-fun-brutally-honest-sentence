@@ -18,6 +18,11 @@ ENTRY = (
 
 
 def main() -> None:
+    # Self-check against the competition gate before writing: the text
+    # must be one sentence of 1-280 characters, not only whitespace.
+    text = ENTRY.strip()
+    assert 1 <= len(text) <= 280, "entry outside the 1-280 char gate"
+    assert text.count(".") <= 1, "entry must be a single sentence"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(ENTRY)
